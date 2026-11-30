@@ -139,3 +139,42 @@
 
 
 > 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges
+
+# 📌 Code Review 📌
+
+## 01. 기존 풀이
+```python
+def solution(left, right):
+    answer = 0
+    
+    for i in range(left, right + 1):
+        count = 0
+        for j in range(1, i + 1):
+            if (i % j == 0): count += 1
+        
+        if (count % 2 == 0):
+            answer += i
+        else:
+            answer -= i
+        
+    return answer
+```
+
+## 02. AI 피드백 & 사전지식
+- 조건식 주변에 불필요한 소괄호를 쓰지 말고 `if i % j == 0:`처럼 간결하게 작성한다.
+- 약수의 개수가 홀수인 수는 제곱근이 정수인 완전제곱수뿐이므로, 이중 반복문 대신 제곱수 여부를 판별해 연산 횟수를 크게 줄인다.
+
+## 03. 다른 풀이: 제곱수 성질을 이용한 간결한 버전
+```python
+def solution(left, right):
+    answer = 0
+
+    for i in range(left, right + 1):
+        # i의 제곱근이 정수이면 약수의 개수가 홀수, 아니면 짝수
+        if (i ** 0.5).is_integer():
+            answer -= i
+        else:
+            answer += i
+
+    return answer
+```
